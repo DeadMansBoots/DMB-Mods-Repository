@@ -591,7 +591,7 @@
 				"https://raw.githubusercontent.com/vcmi-mods/mmai/vcmi-1.7-latest/screenshots/screenshot-01.png"
 			],
 			"downloadSize": 37.829,
-			"githubStars": 20
+			"githubStars": 21
 		},
 		"modder-tools-pack": {
 			"mod": "https://raw.githubusercontent.com/vcmi-mods/modder-tools-pack/main/mod.json",
