@@ -1,12 +1,12 @@
 {
 	"updateType": "minor",
-	"version": "DMB 0.1.0-beta.19.10",
-	"changeLog": "New in this version: every seat in the lobby has a Seat Settings window with any colour and a team; a Bonuses page for each seat's starting bonuses, with war machines and extra seconds on every turn; with a turn timer, each player's time left shows at the right end of their own turn bar in their colour, the bars always stand in one column, and the game's own timer box comes back only for a human who has no bar on your screen; objects on the adventure map are drawn in the right order; the hero picker's Random works while another seat holds the faction's first hero. With OmniMapGen 0.3.38: every slider with a Template notch starts in the middle, Classic maps follow the original scenarios more closely, roads bend more and rivers never run along a road, and the lobby's template pictures are redrawn. Everyone who plays together should update.",
+	"version": "DMB 0.1.0-beta.19.11",
+	"changeLog": "New in this version: when somebody loses the connection, the host chooses whether their seat waits or the computer plays it, and they are asked whether they want to reconnect; a box under the turn bars shows the other players' time; creature dwellings on the map offer the upgraded creature too (an Extra Option, on by default); map making has no time limit and a Cancel button; the color you pick for a seat shows in the Thieves Guild, the Marketplace and the kingdom overview; Seat Settings stay when the map's settings change; and seven faults are mended, among them two that could end the game for everybody. Everyone who plays together has to update: beta 19.10 and beta 19.11 cannot play together. Saved games from 19.10 open in 19.11.",
 	"downloadLinks": {
-		"windows": "https://github.com/DeadMansBoots/Dead-Mans-Boots/releases/download/v0.1.0-beta.19.10/Dead-Mans-Boots-Straker-Beta-Setup-x64.exe",
-		"other": "https://github.com/DeadMansBoots/Dead-Mans-Boots/releases/tag/v0.1.0-beta.19.10"
+		"windows": "https://github.com/DeadMansBoots/Dead-Mans-Boots/releases/download/v0.1.0-beta.19.11/Dead-Mans-Boots-Straker-Beta-Setup-x64.exe",
+		"other": "https://github.com/DeadMansBoots/Dead-Mans-Boots/releases/tag/v0.1.0-beta.19.11"
 	},
-	"windowsSha256": "80bcd99e14f4946aafc63058fad236ba5921f00abb86c95b0e4e92c2cbd281f6",
+	"windowsSha256": "7fe746bec1145838b84b0741ac9d3abf03f6b25b0cbe698477fa994adc463be0",
 	"history": [
 		"DMB 0.1.0",
 		"DMB 0.1.0-beta.4",
@@ -32,7 +32,8 @@
 		"DMB 0.1.0-beta.19.6",
 		"DMB 0.1.0-beta.19.7",
 		"DMB 0.1.0-beta.19.8",
-		"DMB 0.1.0-beta.19.9"
+		"DMB 0.1.0-beta.19.9",
+		"DMB 0.1.0-beta.19.10"
 	],
 	"reportEndpoint": "https://o4512240476225536.ingest.us.sentry.io/api/4512240501129216/minidump/?sentry_key=f0b2b9b8475adaade987ca3bb4635093"
 }
