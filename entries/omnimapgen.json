@@ -1,9 +1,10 @@
 {
-	"mod": "https://github.com/Renegade1993/OmniMapGen/releases/download/v0.3.38/mod.json",
-	"download": "https://github.com/Renegade1993/OmniMapGen/releases/download/v0.3.38/omnimapgen.zip",
-	"downloadSize": 47.2,
+	"mod": "https://github.com/Renegade1993/OmniMapGen/releases/download/v0.3.39/mod.json",
+	"download": "https://github.com/Renegade1993/OmniMapGen/releases/download/v0.3.39/omnimapgen.zip",
+	"downloadSize": 47.5,
 	"githubStars": 1000,
 	"codeSha256": [
+		"713228a1caa81c2d98d9e796146c3b544eeed3eb606b6272a737aaf9b7cf275c",
 		"04ee3fea64692fb6638a3a932546a28d78ee232ac00d46dc8041ffd9a7e345cf",
 		"9c470dce28af60c7c0c8d943bdee977661d1f4fa382403a2d2c9e6efa97430dc",
 		"bbc1e611dcc995d6291c257acd37be48cbfd61221f890f72005bb1dfe9272e82",
