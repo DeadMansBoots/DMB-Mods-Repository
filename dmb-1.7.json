@@ -20,8 +20,10 @@
 			"download": "https://github.com/vcmi-mods/ab-bad-ending-maps/releases/download/1.7/ab-bad-ending-maps-vcmi-1.7.zip"
 		},
 		"abyss-town": {
-			"mod": "https://github.com/vcmi-mods/abyss-town/releases/download/1.7/mod.json",
-			"download": "https://github.com/vcmi-mods/abyss-town/releases/download/1.7/abyss-town-vcmi-1.7.zip"
+			"mod": "https://raw.githubusercontent.com/vcmi-mods/abyss-town/89d98ad334928fed18c6e4c83309d6d18cb6d1bd/mod.json",
+			"download": "https://github.com/vcmi-mods/abyss-town/archive/89d98ad334928fed18c6e4c83309d6d18cb6d1bd.zip",
+			"downloadSize": 33.07,
+			"rulesNumber": "c496dd51"
 		},
 		"addition-to-wog": {
 			"mod": "https://raw.githubusercontent.com/vcmi-mods/addition-to-wog/vcmi-1.7/mod.json",
@@ -77,12 +79,16 @@
 			"githubStars": 1
 		},
 		"asphalt-terrain": {
-			"mod": "https://github.com/vcmi-mods/asphalt-terrain/releases/download/1.7/mod.json",
-			"download": "https://github.com/vcmi-mods/asphalt-terrain/releases/download/1.7/asphalt-terrain-vcmi-1.7.zip"
+			"mod": "https://raw.githubusercontent.com/vcmi-mods/asphalt-terrain/1f9a02e5bf81f16181472c65338ecb16d8258ceb/mod.json",
+			"download": "https://github.com/vcmi-mods/asphalt-terrain/archive/1f9a02e5bf81f16181472c65338ecb16d8258ceb.zip",
+			"downloadSize": 14.48,
+			"rulesNumber": "25620c04"
 		},
 		"asylum-town": {
-			"mod": "https://github.com/vcmi-mods/asylum-town/releases/download/1.7/mod.json",
-			"download": "https://github.com/vcmi-mods/asylum-town/releases/download/1.7/asylum-town-vcmi-1.7.zip"
+			"mod": "https://raw.githubusercontent.com/vcmi-mods/asylum-town/a9ccd321ba46d407d9e53e5aa6333a55ecf463db/mod.json",
+			"download": "https://github.com/vcmi-mods/asylum-town/archive/a9ccd321ba46d407d9e53e5aa6333a55ecf463db.zip",
+			"downloadSize": 26.52,
+			"rulesNumber": "a2a472e9"
 		},
 		"belarusian-translation": {
 			"mod": "https://github.com/vcmi-mods/belarusian-translation/releases/download/1.7/mod.json",
@@ -118,8 +124,10 @@
 			"githubStars": 3
 		},
 		"cathedral-town": {
-			"mod": "https://github.com/vcmi-mods/cathedral-town/releases/download/1.7/mod.json",
-			"download": "https://github.com/vcmi-mods/cathedral-town/releases/download/1.7/cathedral-town-vcmi-1.7.zip"
+			"mod": "https://raw.githubusercontent.com/vcmi-mods/cathedral-town/aafe8c7329e6999f94cb6bf7feacd95b154741df/mod.json",
+			"download": "https://github.com/vcmi-mods/cathedral-town/archive/aafe8c7329e6999f94cb6bf7feacd95b154741df.zip",
+			"downloadSize": 13.23,
+			"rulesNumber": "626aedb8"
 		},
 		"cetatea-town": {
 			"mod": "https://raw.githubusercontent.com/vcmi-mods/cetatea-town/vcmi-1.7/cetatea/mod.json",
@@ -169,8 +177,10 @@
 			"githubStars": 1
 		},
 		"courtyard": {
-			"mod": "https://github.com/vcmi-mods/courtyard/releases/download/1.7/mod.json",
-			"download": "https://github.com/vcmi-mods/courtyard/releases/download/1.7/courtyard-vcmi-1.7.zip"
+			"mod": "https://raw.githubusercontent.com/vcmi-mods/courtyard/955b1be1e7eed38385da665b2940168b476209c9/mod.json",
+			"download": "https://github.com/vcmi-mods/courtyard/archive/955b1be1e7eed38385da665b2940168b476209c9.zip",
+			"downloadSize": 33.05,
+			"rulesNumber": "a331861f"
 		},
 		"cradle-town": {
 			"mod": "https://raw.githubusercontent.com/vcmi-mods/cradle-town/vcmi-1.7/mod.json",
@@ -221,8 +231,10 @@
 			"download": "https://github.com/vcmi-mods/czech-translation/releases/download/1.7/czech-translation-vcmi-1.7.zip"
 		},
 		"death-valley-town": {
-			"mod": "https://github.com/vcmi-mods/death-valley-town/releases/download/1.7/mod.json",
-			"download": "https://github.com/vcmi-mods/death-valley-town/releases/download/1.7/death-valley-town-vcmi-1.7.zip"
+			"mod": "https://raw.githubusercontent.com/vcmi-mods/death-valley-town/af4739be9990570a4f35a1d8f9c58fc58322f6a1/mod.json",
+			"download": "https://github.com/vcmi-mods/death-valley-town/archive/af4739be9990570a4f35a1d8f9c58fc58322f6a1.zip",
+			"downloadSize": 25.15,
+			"rulesNumber": "581c3d4c"
 		},
 		"demo-support": {
 			"mod": "https://raw.githubusercontent.com/vcmi-mods/demo-support/master/mod.json",
@@ -423,8 +435,10 @@
 			"download": "https://github.com/vcmi-mods/h3landscape/releases/download/1.7/h3landscape-vcmi-1.7.zip"
 		},
 		"haven-town": {
-			"mod": "https://github.com/vcmi-mods/haven-town/releases/download/1.7/mod.json",
-			"download": "https://github.com/vcmi-mods/haven-town/releases/download/1.7/haven-town-vcmi-1.7.zip"
+			"mod": "https://raw.githubusercontent.com/vcmi-mods/haven-town/d1e0939540ecd0a91479e1e5155f6583015c6dfd/mod.json",
+			"download": "https://github.com/vcmi-mods/haven-town/archive/d1e0939540ecd0a91479e1e5155f6583015c6dfd.zip",
+			"downloadSize": 14.36,
+			"rulesNumber": "875d679d"
 		},
 		"hd-remastered": {
 			"mod": "https://github.com/vcmi-mods/hd-remastered/releases/download/1.7/mod.json",
@@ -469,16 +483,20 @@
 			"githubStars": 0
 		},
 		"highlands-town": {
-			"mod": "https://github.com/vcmi-mods/highlands-town/releases/download/1.7/mod.json",
-			"download": "https://github.com/vcmi-mods/highlands-town/releases/download/1.7/highlands-town-vcmi-1.7.zip"
+			"mod": "https://raw.githubusercontent.com/vcmi-mods/highlands-town/c3cd670181a8f71e051f90e1d76c0ac24546cc43/mod.json",
+			"download": "https://github.com/vcmi-mods/highlands-town/archive/c3cd670181a8f71e051f90e1d76c0ac24546cc43.zip",
+			"downloadSize": 25.02,
+			"rulesNumber": "ec408ef2"
 		},
 		"hirki-plus-patch": {
 			"mod": "https://github.com/vcmi-mods/hirki-plus-patch/releases/download/1.7/mod.json",
 			"download": "https://github.com/vcmi-mods/hirki-plus-patch/releases/download/1.7/hirki-plus-patch-vcmi-1.7.zip"
 		},
 		"hota": {
-			"mod": "https://github.com/vcmi-mods/horn-of-the-abyss/releases/download/1.7/mod.json",
-			"download": "https://github.com/vcmi-mods/horn-of-the-abyss/releases/download/1.7/horn-of-the-abyss-vcmi-1.7.zip"
+			"mod": "https://raw.githubusercontent.com/vcmi-mods/horn-of-the-abyss/5bb6802229e73ac642bcf951b9327f3b8b254215/mod.json",
+			"download": "https://github.com/vcmi-mods/horn-of-the-abyss/archive/5bb6802229e73ac642bcf951b9327f3b8b254215.zip",
+			"downloadSize": 428.48,
+			"rulesNumber": "ae1411b2"
 		},
 		"hq-music": {
 			"mod": "https://raw.githubusercontent.com/vcmi-mods/hq-music/main/mod.json",
@@ -614,8 +632,10 @@
 			"githubStars": 1
 		},
 		"more-secondary": {
-			"mod": "https://github.com/vcmi-mods/more-secondary/releases/download/1.7/mod.json",
-			"download": "https://github.com/vcmi-mods/more-secondary/releases/download/1.7/more-secondary-vcmi-1.7.zip"
+			"mod": "https://raw.githubusercontent.com/vcmi-mods/more-secondary/03bf4cee2b7e005c4b8cbeef235bc56651dffd27/mod.json",
+			"download": "https://github.com/vcmi-mods/more-secondary/archive/03bf4cee2b7e005c4b8cbeef235bc56651dffd27.zip",
+			"downloadSize": 1.26,
+			"rulesNumber": "00000001"
 		},
 		"morns-battlefields": {
 			"mod": "https://raw.githubusercontent.com/vcmi-mods/morns-battlefields/vcmi-1.7/morns-battlefields/mod.json",
@@ -657,9 +677,9 @@
 			"download": "https://github.com/vcmi-mods/new-monsters-pack/releases/download/1.7/new-monsters-pack-vcmi-1.7.zip"
 		},
 		"new-old-heroes": {
-			"mod": "https://raw.githubusercontent.com/vcmi-mods/new-old-heroes/vcmi-1.7/new-old-heroes/mod.json",
-			"download": "https://github.com/vcmi-mods/new-old-heroes/archive/refs/heads/vcmi-1.7.zip",
-			"downloadSize": 6.31,
+			"mod": "https://raw.githubusercontent.com/vcmi-mods/new-old-heroes/ce74217084edf2ac932239be07de3721ef023a91/new-old-heroes/mod.json",
+			"download": "https://github.com/vcmi-mods/new-old-heroes/archive/ce74217084edf2ac932239be07de3721ef023a91.zip",
+			"downloadSize": 6.32,
 			"screenshots": [
 				"https://raw.githubusercontent.com/vcmi-mods/new-old-heroes/vcmi-1.7/screenshots/StandaloneArchibald.png",
 				"https://raw.githubusercontent.com/vcmi-mods/new-old-heroes/vcmi-1.7/screenshots/StandaloneBalindar.png",
@@ -676,15 +696,18 @@
 				"https://raw.githubusercontent.com/vcmi-mods/new-old-heroes/vcmi-1.7/screenshots/StandaloneSoth.png",
 				"https://raw.githubusercontent.com/vcmi-mods/new-old-heroes/vcmi-1.7/screenshots/StandaloneWaerjak.png"
 			],
-			"githubStars": 1
+			"githubStars": 1,
+			"rulesNumber": "da0d9c16"
 		},
 		"new-old-spells-plus": {
 			"mod": "https://github.com/vcmi-mods/new-old-spells-plus/releases/download/1.7/mod.json",
 			"download": "https://github.com/vcmi-mods/new-old-spells-plus/releases/download/1.7/new-old-spells-plus-vcmi-1.7.zip"
 		},
 		"new-pavilion": {
-			"mod": "https://github.com/vcmi-mods/new-pavilion/releases/download/1.7/mod.json",
-			"download": "https://github.com/vcmi-mods/new-pavilion/releases/download/1.7/new-pavilion-vcmi-1.7.zip"
+			"mod": "https://raw.githubusercontent.com/vcmi-mods/new-pavilion/e06d666faf27e85f8e9b7eb26c8abdc57781164e/mod.json",
+			"download": "https://github.com/vcmi-mods/new-pavilion/archive/e06d666faf27e85f8e9b7eb26c8abdc57781164e.zip",
+			"downloadSize": 55.37,
+			"rulesNumber": "da08b74e"
 		},
 		"new-sfx-sounds": {
 			"mod": "https://raw.githubusercontent.com/vcmi-mods/new-sfx-sounds/main/mod.json",
@@ -710,8 +733,10 @@
 			"githubStars": 3
 		},
 		"newtown-terrains": {
-			"mod": "https://github.com/vcmi-mods/newtown-terrains/releases/download/1.7/mod.json",
-			"download": "https://github.com/vcmi-mods/newtown-terrains/releases/download/1.7/newtown-terrains-vcmi-1.7.zip"
+			"mod": "https://raw.githubusercontent.com/vcmi-mods/newtown-terrains/b0d687530162a319836c9a406793d51d8477c705/mod.json",
+			"download": "https://github.com/vcmi-mods/newtown-terrains/archive/b0d687530162a319836c9a406793d51d8477c705.zip",
+			"downloadSize": 55.11,
+			"rulesNumber": "45f948c1"
 		},
 		"no-more-upg-prefixes_homm3": {
 			"mod": "https://raw.githubusercontent.com/vcmi-mods/no-more-upg-prefixes_HoMM3/vcmi-1.7/mod.json",
@@ -739,21 +764,23 @@
 			"githubStars": 1
 		},
 		"omniai": {
-			"mod": "https://github.com/Renegade1993/OmniAI/releases/download/v0.2.3/mod.json",
-			"download": "https://github.com/Renegade1993/OmniAI/releases/download/v0.2.3/omniai.zip",
+			"mod": "https://github.com/Renegade1993/OmniAI/releases/download/v0.2.4/mod.json",
+			"download": "https://github.com/Renegade1993/OmniAI/releases/download/v0.2.4/omniai.zip",
 			"downloadSize": 0.42,
 			"codeSha256": [
+				"590543ab4ad9b057bd15fceb2baed79b9794a4244704c779db4f0480fa361ab4",
 				"fa2af9f3060cc8a1209bed9af2f65165adb259e67366a0e3f4305535a4f04b5e",
 				"787b170403a2cb484a7121c5c6c18a493aadb7230c4786a7b97ed08398c4501b"
 			],
 			"dmbEntry": true
 		},
 		"omnimapgen": {
-			"mod": "https://github.com/Renegade1993/OmniMapGen/releases/download/v0.3.39/mod.json",
-			"download": "https://github.com/Renegade1993/OmniMapGen/releases/download/v0.3.39/omnimapgen.zip",
-			"downloadSize": 47.5,
+			"mod": "https://github.com/Renegade1993/OmniMapGen/releases/download/v0.3.41/mod.json",
+			"download": "https://github.com/Renegade1993/OmniMapGen/releases/download/v0.3.41/omnimapgen.zip",
+			"downloadSize": 47.7,
 			"githubStars": 1000,
 			"codeSha256": [
+				"e607dc4854196b1fc320dcaea2516b1f6e7cc651169d63c05e2e964e3597e0be",
 				"713228a1caa81c2d98d9e796146c3b544eeed3eb606b6272a737aaf9b7cf275c",
 				"04ee3fea64692fb6638a3a932546a28d78ee232ac00d46dc8041ffd9a7e345cf",
 				"9c470dce28af60c7c0c8d943bdee977661d1f4fa382403a2d2c9e6efa97430dc",
@@ -831,12 +858,16 @@
 			"download": "https://github.com/vcmi-mods/portuguese-translation/releases/download/1.7/portuguese-translation-vcmi-1.7.zip"
 		},
 		"preserve-town": {
-			"mod": "https://github.com/vcmi-mods/preserve-town/releases/download/1.7/mod.json",
-			"download": "https://github.com/vcmi-mods/preserve-town/releases/download/1.7/preserve-town-vcmi-1.7.zip"
+			"mod": "https://raw.githubusercontent.com/vcmi-mods/preserve-town/9e794337e96cd7ad2c15c01a779e010995274f9d/mod.json",
+			"download": "https://github.com/vcmi-mods/preserve-town/archive/9e794337e96cd7ad2c15c01a779e010995274f9d.zip",
+			"downloadSize": 21.65,
+			"rulesNumber": "ceeec6e3"
 		},
 		"refugee-town": {
-			"mod": "https://github.com/vcmi-mods/refugee-town/releases/download/1.7/mod.json",
-			"download": "https://github.com/vcmi-mods/refugee-town/releases/download/1.7/refugee-town-vcmi-1.7.zip"
+			"mod": "https://raw.githubusercontent.com/vcmi-mods/refugee-town/89b1b82afedab76bde938ce0d28636854166b12a/mod.json",
+			"download": "https://github.com/vcmi-mods/refugee-town/archive/89b1b82afedab76bde938ce0d28636854166b12a.zip",
+			"downloadSize": 39.14,
+			"rulesNumber": "395ceab7"
 		},
 		"reinforcements-spell": {
 			"mod": "https://github.com/vcmi-mods/reinforcements-spell/releases/download/1.7/mod.json",
@@ -922,8 +953,10 @@
 			"download": "https://github.com/vcmi-mods/tears-of-ashan/releases/download/1.7/tears-of-ashan-vcmi-1.7.zip"
 		},
 		"the-great-expansion": {
-			"mod": "https://github.com/vcmi-mods/the-great-expansion/releases/download/1.7/mod.json",
-			"download": "https://github.com/vcmi-mods/the-great-expansion/releases/download/1.7/the-great-expansion-vcmi-1.7.zip"
+			"mod": "https://raw.githubusercontent.com/vcmi-mods/the-great-expansion/369b1f7d896d5403882a97badb4d3380e60726a3/mod.json",
+			"download": "https://github.com/vcmi-mods/the-great-expansion/archive/369b1f7d896d5403882a97badb4d3380e60726a3.zip",
+			"downloadSize": 40.83,
+			"rulesNumber": "03d7bca7"
 		},
 		"the-lost-tales": {
 			"mod": "https://github.com/vcmi-mods/the-lost-tales/releases/download/1.7/mod.json",
@@ -944,8 +977,10 @@
 			"githubStars": 11
 		},
 		"tides-of-war": {
-			"mod": "https://github.com/vcmi-mods/tides-of-war/releases/download/1.7/mod.json",
-			"download": "https://github.com/vcmi-mods/tides-of-war/releases/download/1.7/tides-of-war-vcmi-1.7.zip"
+			"mod": "https://raw.githubusercontent.com/vcmi-mods/tides-of-war/80e14ae3ebb0dd77c36379bc8bf158e45fefd889/mod.json",
+			"download": "https://github.com/vcmi-mods/tides-of-war/archive/80e14ae3ebb0dd77c36379bc8bf158e45fefd889.zip",
+			"downloadSize": 27.1,
+			"rulesNumber": "2f86bafa"
 		},
 		"towns-new-views": {
 			"mod": "https://raw.githubusercontent.com/vcmi-mods/towns-new-views/vcmi-1.7/towns-new-views/mod.json",
@@ -979,8 +1014,10 @@
 			]
 		},
 		"vcmi-extras": {
-			"mod": "https://github.com/vcmi-mods/vcmi-extras/releases/download/1.7/mod.json",
-			"download": "https://github.com/vcmi-mods/vcmi-extras/releases/download/1.7/vcmi-extras-vcmi-1.7.zip"
+			"mod": "https://raw.githubusercontent.com/vcmi-mods/vcmi-extras/01ccd5dd3fe8543a0606037e272833e1c6652aa8/mod.json",
+			"download": "https://github.com/vcmi-mods/vcmi-extras/archive/01ccd5dd3fe8543a0606037e272833e1c6652aa8.zip",
+			"downloadSize": 11.36,
+			"rulesNumber": "ddaed5b1"
 		},
 		"vcmi-mod-ce-ukr": {
 			"mod": "https://github.com/vcmi-mods/vcmi-mod-ce-ukr/releases/download/1.7/mod.json",
