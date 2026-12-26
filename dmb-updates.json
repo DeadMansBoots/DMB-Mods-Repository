@@ -1,12 +1,12 @@
 {
 	"updateType": "minor",
-	"version": "DMB 0.1.0-beta.19.12",
-	"changeLog": "This version is about repairs: more than 130 fixes that the makers of VCMI, the engine Dead Man's Boots is built on, made for their version 1.8.0. Among them: a level-up window still open when your turn began took the first skill without asking; battles could stand still in a siege. When two allies walked near each other at the same time, one of them could lose control of a hero: every order was refused. Fixed. Surrender, arrow towers and resource piles follow the original game again. Everyone who plays together has to update: beta 19.11 and beta 19.12 cannot play together. Saved games from 19.11 open in 19.12.",
+	"version": "DMB 0.1.0-beta.19.14",
+	"changeLog": "If your game crashes while you play in somebody else's game, you can get your seat back as long as the host's game still runs. The host can give a computer's seat to somebody who watches, or leave a dropped player's seat inactive, in the new Host Controls window (F7). When a player's mod files differ from the host's, both are told which mods. The launcher has a Game Colors page and a \"Retry\" button for mods that could not be downloaded. Mended: the game could freeze when you closed it while a computer player was moving, and a quick battle in which nobody could win never ended. Everyone who plays together has to update: beta 19.12 and beta 19.14 cannot play together. Saved games from 19.12 open in 19.14; a game saved in 19.14 does not open in 19.12. If you play with OmniAI, update it to 0.2.4 too.",
 	"downloadLinks": {
-		"windows": "https://github.com/DeadMansBoots/Dead-Mans-Boots/releases/download/v0.1.0-beta.19.12/Dead-Mans-Boots-Straker-Beta-Setup-x64.exe",
-		"other": "https://github.com/DeadMansBoots/Dead-Mans-Boots/releases/tag/v0.1.0-beta.19.12"
+		"windows": "https://github.com/DeadMansBoots/Dead-Mans-Boots/releases/download/v0.1.0-beta.19.14/Dead-Mans-Boots-Straker-Beta-Setup-x64.exe",
+		"other": "https://github.com/DeadMansBoots/Dead-Mans-Boots/releases/tag/v0.1.0-beta.19.14"
 	},
-	"windowsSha256": "7b24678bf9325af3a406cc0549f8ec1a7d158b18fd03fbdbf63bd6274967e307",
+	"windowsSha256": "4f385d6c51076f9bba9973dba73c89c514f520142c5846be187f8138652ba11e",
 	"history": [
 		"DMB 0.1.0",
 		"DMB 0.1.0-beta.4",
@@ -34,7 +34,8 @@
 		"DMB 0.1.0-beta.19.8",
 		"DMB 0.1.0-beta.19.9",
 		"DMB 0.1.0-beta.19.10",
-		"DMB 0.1.0-beta.19.11"
+		"DMB 0.1.0-beta.19.11",
+		"DMB 0.1.0-beta.19.12"
 	],
 	"reportEndpoint": "https://o4512240476225536.ingest.us.sentry.io/api/4512240501129216/minidump/?sentry_key=f0b2b9b8475adaade987ca3bb4635093"
 }
