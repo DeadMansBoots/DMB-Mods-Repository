@@ -1,0 +1,13 @@
+{
+	"mod": "https://raw.githubusercontent.com/vcmi-mods/preserve-town/9e794337e96cd7ad2c15c01a779e010995274f9d/mod.json",
+	"download": "https://github.com/vcmi-mods/preserve-town/archive/9e794337e96cd7ad2c15c01a779e010995274f9d.zip",
+	"downloadSize": 21.65,
+	"rulesNumber": "ceeec6e3",
+	"version": "1.6.6",
+	"license": "",
+	"repository": "vcmi-mods/preserve-town",
+	"branch": "vcmi-1.7",
+	"commit": "9e794337e96cd7ad2c15c01a779e010995274f9d",
+	"vetted": "2026-12-25",
+	"by": "DMB Dev"
+}

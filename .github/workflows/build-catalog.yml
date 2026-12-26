@@ -9,9 +9,9 @@ on:
     - cron: "17 */2 * * *"
   push:
     branches: [main]
-    paths: ["entries/**", "tools/**", ".github/workflows/build-catalog.yml"]
+    paths: ["entries/**", "held/**", "tools/**", ".github/workflows/build-catalog.yml"]
   pull_request:
-    paths: ["entries/**", "tools/**"]
+    paths: ["entries/**", "held/**", "tools/**"]
   workflow_dispatch:
 
 permissions:
@@ -34,6 +34,8 @@ jobs:
 
       - name: Merge VCMI's index with DMB's entries
         if: github.event_name != 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 tools/build_catalog.py --gate-report "$RUNNER_TEMP/gate-report.json"
 
       - name: Commit the list if it changed

@@ -1,0 +1,13 @@
+{
+	"mod": "https://raw.githubusercontent.com/vcmi-mods/horn-of-the-abyss/5bb6802229e73ac642bcf951b9327f3b8b254215/mod.json",
+	"download": "https://github.com/vcmi-mods/horn-of-the-abyss/archive/5bb6802229e73ac642bcf951b9327f3b8b254215.zip",
+	"downloadSize": 428.48,
+	"rulesNumber": "ae1411b2",
+	"version": "1.8.005",
+	"license": "Creative Commons Attribution-ShareAlike",
+	"repository": "vcmi-mods/horn-of-the-abyss",
+	"branch": "vcmi-1.7",
+	"commit": "5bb6802229e73ac642bcf951b9327f3b8b254215",
+	"vetted": "2026-12-25",
+	"by": "DMB Dev"
+}

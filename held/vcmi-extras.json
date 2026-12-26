@@ -1,0 +1,13 @@
+{
+	"mod": "https://raw.githubusercontent.com/vcmi-mods/vcmi-extras/01ccd5dd3fe8543a0606037e272833e1c6652aa8/mod.json",
+	"download": "https://github.com/vcmi-mods/vcmi-extras/archive/01ccd5dd3fe8543a0606037e272833e1c6652aa8.zip",
+	"downloadSize": 11.36,
+	"rulesNumber": "ddaed5b1",
+	"version": "3.9.4",
+	"license": "",
+	"repository": "vcmi-mods/vcmi-extras",
+	"branch": "vcmi-1.7",
+	"commit": "01ccd5dd3fe8543a0606037e272833e1c6652aa8",
+	"vetted": "2026-12-25",
+	"by": "DMB Dev"
+}

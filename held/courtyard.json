@@ -1,0 +1,13 @@
+{
+	"mod": "https://raw.githubusercontent.com/vcmi-mods/courtyard/955b1be1e7eed38385da665b2940168b476209c9/mod.json",
+	"download": "https://github.com/vcmi-mods/courtyard/archive/955b1be1e7eed38385da665b2940168b476209c9.zip",
+	"downloadSize": 33.05,
+	"rulesNumber": "a331861f",
+	"version": "1.31",
+	"license": "Creative Commons Attribution-ShareAlike",
+	"repository": "vcmi-mods/courtyard",
+	"branch": "vcmi-1.7",
+	"commit": "955b1be1e7eed38385da665b2940168b476209c9",
+	"vetted": "2026-12-25",
+	"by": "DMB Dev"
+}

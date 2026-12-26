@@ -1,0 +1,13 @@
+{
+	"mod": "https://raw.githubusercontent.com/vcmi-mods/highlands-town/c3cd670181a8f71e051f90e1d76c0ac24546cc43/mod.json",
+	"download": "https://github.com/vcmi-mods/highlands-town/archive/c3cd670181a8f71e051f90e1d76c0ac24546cc43.zip",
+	"downloadSize": 25.02,
+	"rulesNumber": "ec408ef2",
+	"version": "3.04",
+	"license": "",
+	"repository": "vcmi-mods/highlands-town",
+	"branch": "vcmi-1.7",
+	"commit": "c3cd670181a8f71e051f90e1d76c0ac24546cc43",
+	"vetted": "2026-12-25",
+	"by": "DMB Dev"
+}

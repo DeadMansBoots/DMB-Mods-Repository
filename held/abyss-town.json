@@ -1,0 +1,13 @@
+{
+	"mod": "https://raw.githubusercontent.com/vcmi-mods/abyss-town/89d98ad334928fed18c6e4c83309d6d18cb6d1bd/mod.json",
+	"download": "https://github.com/vcmi-mods/abyss-town/archive/89d98ad334928fed18c6e4c83309d6d18cb6d1bd.zip",
+	"downloadSize": 33.07,
+	"rulesNumber": "c496dd51",
+	"version": "1.23",
+	"license": "",
+	"repository": "vcmi-mods/abyss-town",
+	"branch": "vcmi-1.7",
+	"commit": "89d98ad334928fed18c6e4c83309d6d18cb6d1bd",
+	"vetted": "2026-12-25",
+	"by": "DMB Dev"
+}

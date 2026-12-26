@@ -1,0 +1,13 @@
+{
+	"mod": "https://raw.githubusercontent.com/vcmi-mods/newtown-terrains/b0d687530162a319836c9a406793d51d8477c705/mod.json",
+	"download": "https://github.com/vcmi-mods/newtown-terrains/archive/b0d687530162a319836c9a406793d51d8477c705.zip",
+	"downloadSize": 55.11,
+	"rulesNumber": "45f948c1",
+	"version": "1.8.3",
+	"license": "",
+	"repository": "vcmi-mods/newtown-terrains",
+	"branch": "vcmi-1.7",
+	"commit": "b0d687530162a319836c9a406793d51d8477c705",
+	"vetted": "2026-12-25",
+	"by": "DMB Dev"
+}

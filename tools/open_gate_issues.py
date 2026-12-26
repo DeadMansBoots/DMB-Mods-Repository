@@ -1,4 +1,4 @@
-"""Opens one issue in this repository for each mod the engine gate held back (build_catalog.py --gate-report FILE), unless an open issue with the same title exists.
+"""Opens one issue in this repository for each mod the engine gate held back and each held mod its authors have changed (build_catalog.py --gate-report FILE), unless an open issue with the same title exists.
 Runs in the catalog workflow with its own token (GITHUB_TOKEN) and repository (GITHUB_REPOSITORY); nothing is posted anywhere else.
 
     python tools/open_gate_issues.py FILE
@@ -21,6 +21,8 @@ def call(path, token, data=None):
 def title_of(item):
     if item.get("kind") == "engine":
         return "VCMI %s is out and DMB runs on VCMI %s: moving to it is a decision" % (item["version"], item["engine"])
+    if item.get("kind") == "moved":
+        return "%s: its authors have changed it since the version players are offered (%s, commit %s)" % (item["mod"], item["version"], item["held"][:8])
     needs = ("needs VCMI %s or newer" % item["needsMin"]) if item["state"] == "needs-newer" else ("only runs up to VCMI %s" % item["needsMax"])
     return "%s %s needs a newer game engine than this version of DMB has (%s; DMB has VCMI %s)" % (item["mod"], item["version"], needs, item["engine"]) \
         if item["state"] == "needs-newer" else "%s %s does not run on this version of DMB's game engine (%s; DMB has VCMI %s)" % (item["mod"], item["version"], needs, item["engine"])
@@ -31,6 +33,11 @@ def body_of(item):
         return ("VCMI %s was published on %s. Dead Man's Boots runs on VCMI %s. Moving DMB to a newer VCMI changes saves, the lobby and the add-on interface, so it is a decision, "
                 "not something the catalog does by itself. Until then the list keeps offering the mods that run on VCMI %s.\n\n"
                 "Close this issue when DMB has moved or the decision is made.\n" % (item["version"], item["published"] or "recently", item["engine"], item["engine"]))
+    if item.get("kind") == "moved":
+        return ("What changed: https://github.com/%s/compare/%s...%s\n\nPlayers are offered the held version (held/%s.json) until the new one has been tested. "
+                "To do: read what changed, load the new version three times, join a game with one player on each version, then run\n\n    python tools/hold_mod.py %s\n\n"
+                "and close this issue. If players should stay on the held version, write why and close it; it is not opened again for that version.\n"
+                % (item["repository"], item["held"], item["branch"], item["mod"], item["mod"]))
     return ("The engine gate found that the newest %s (version %s) %s. Dead Man's Boots runs on VCMI %s, so the launcher cannot run it.\n\n"
             "What the catalog did: %s.\n\n"
             "What to do: when a version that runs on VCMI %s is published, nothing is needed (the next catalog run offers it). If the mod should stay available, "

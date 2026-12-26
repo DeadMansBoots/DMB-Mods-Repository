@@ -1,0 +1,13 @@
+{
+	"mod": "https://raw.githubusercontent.com/vcmi-mods/haven-town/d1e0939540ecd0a91479e1e5155f6583015c6dfd/mod.json",
+	"download": "https://github.com/vcmi-mods/haven-town/archive/d1e0939540ecd0a91479e1e5155f6583015c6dfd.zip",
+	"downloadSize": 14.36,
+	"rulesNumber": "875d679d",
+	"version": "1.56",
+	"license": "",
+	"repository": "vcmi-mods/haven-town",
+	"branch": "vcmi-1.7",
+	"commit": "d1e0939540ecd0a91479e1e5155f6583015c6dfd",
+	"vetted": "2026-12-25",
+	"by": "DMB Dev"
+}

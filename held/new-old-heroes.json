@@ -1,0 +1,13 @@
+{
+	"mod": "https://raw.githubusercontent.com/vcmi-mods/new-old-heroes/ce74217084edf2ac932239be07de3721ef023a91/new-old-heroes/mod.json",
+	"download": "https://github.com/vcmi-mods/new-old-heroes/archive/ce74217084edf2ac932239be07de3721ef023a91.zip",
+	"downloadSize": 6.32,
+	"rulesNumber": "da0d9c16",
+	"version": "1.6.5",
+	"license": "",
+	"repository": "vcmi-mods/new-old-heroes",
+	"branch": "vcmi-1.7",
+	"commit": "ce74217084edf2ac932239be07de3721ef023a91",
+	"vetted": "2026-12-25",
+	"by": "DMB Dev"
+}

@@ -1,0 +1,13 @@
+{
+	"mod": "https://raw.githubusercontent.com/vcmi-mods/the-great-expansion/369b1f7d896d5403882a97badb4d3380e60726a3/mod.json",
+	"download": "https://github.com/vcmi-mods/the-great-expansion/archive/369b1f7d896d5403882a97badb4d3380e60726a3.zip",
+	"downloadSize": 40.83,
+	"rulesNumber": "03d7bca7",
+	"version": "0.5.0",
+	"license": "",
+	"repository": "vcmi-mods/the-great-expansion",
+	"branch": "vcmi-1.7",
+	"commit": "369b1f7d896d5403882a97badb4d3380e60726a3",
+	"vetted": "2026-12-25",
+	"by": "DMB Dev"
+}

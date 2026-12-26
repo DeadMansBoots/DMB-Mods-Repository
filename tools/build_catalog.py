@@ -15,6 +15,10 @@ version DMB is built on (read from DMB's own source). A mod that needs a newer e
 mod's previous entry when that one is still compatible, and leaves the mod out when it is not. The
 mods this happened to are written to the --gate-report file, and the workflow opens an issue for each.
 A mod whose mod.json cannot be read is left as it is (nothing is known about it).
+
+Held versions: a mod with a file in held/ (tools/hold_mod.py writes it) is offered at the version that was tested, by an address with the
+commit in it, whatever its authors publish meanwhile. The entry gets "rulesNumber" (tools/rules_number.py), by which the launcher sees an
+installed copy with other files under the same version number. A newer commit in the authors' branch goes into the --gate-report file.
 """
 import argparse
 import json
@@ -102,6 +106,79 @@ def load_vcmi(source):
     if not isinstance(mods, dict) or not mods:
         raise ValueError("VCMI's index has no availableMods")
     return mods
+
+
+HELD_KEYS = {"mod": str, "download": str, "downloadSize": (int, float), "rulesNumber": str, "version": str, "license": str, "repository": str, "branch": str, "commit": str, "vetted": str, "by": str}
+
+
+def load_held(folder=None):
+    """The versions DMB holds, one file per mod: ({id: held entry}, [problems])."""
+    folder = folder or os.path.join(ROOT, "held")
+    held, problems = {}, []
+    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        if not name.endswith(".json"):
+            continue
+        try:
+            with open(os.path.join(folder, name), encoding="utf-8") as fh:
+                entry = json.load(fh)
+        except ValueError as exc:
+            problems.append("held/%s: not JSON (%s)" % (name, exc))
+            continue
+        wrong = [key for key, kind in HELD_KEYS.items() if not isinstance(entry.get(key), kind)]
+        wrong += [key for key in entry if key not in HELD_KEYS and key != "despite"]
+        if not wrong:
+            commit = entry["commit"]
+            if not re.fullmatch(r"[0-9a-f]{40}", commit) or entry["download"] != "https://github.com/%s/archive/%s.zip" % (entry["repository"], commit) \
+                    or not entry["mod"].startswith("https://raw.githubusercontent.com/%s/%s/" % (entry["repository"], commit)):
+                wrong.append("commit (every address must have it)")
+            if not re.fullmatch(r"[0-9a-f]{8}", entry["rulesNumber"]):
+                wrong.append("rulesNumber")
+        if wrong:
+            problems.append("held/%s: %s missing, unknown or not right" % (name, ", ".join(wrong)))
+        else:
+            held[name[:-5]] = entry
+    return held, problems
+
+
+FIXED = re.compile(r"https://github\.com/[^/]+/[^/]+/archive/[0-9a-f]{40}\.zip")
+
+
+def number_problems(entries, own=False):
+    """"rulesNumber" and an address with a fixed commit go together. Behind an address whose files can change, the launcher would offer the same "Update" for
+    ever; own: DMB's own files, where a fixed commit without the number is an oversight too."""
+    found = []
+    for mod_id, entry in sorted(entries.items()):
+        if not isinstance(entry, dict):
+            continue
+        fixed = isinstance(entry.get("download"), str) and FIXED.fullmatch(entry["download"])
+        if "rulesNumber" in entry and not fixed:
+            found.append("%s: rulesNumber is given, but the download has no fixed commit in its address (%s)" % (mod_id, entry.get("download")))
+        if own and fixed and "rulesNumber" not in entry:
+            found.append("%s: the download has a fixed commit in its address, but rulesNumber is missing (tools/hold_mod.py writes both)" % mod_id)
+    return found
+
+
+def offer_held(merged, held):
+    """The list with each held mod at its held version; pictures, description and stars stay those of the list's entry. A mod no list has is not offered."""
+    result = dict(merged)
+    for mod_id, entry in held.items():
+        if mod_id in result:
+            result[mod_id] = dict(result[mod_id], **{key: entry[key] for key in ("mod", "download", "downloadSize", "rulesNumber")})
+    return result
+
+
+def moved_on(held, fetch):
+    """The held mods whose authors' branch has another commit by now, as report items; one that cannot be asked about is left for the next run."""
+    def newest(entry):
+        try:
+            return json.loads(fetch("https://api.github.com/repos/%s/commits/%s" % (entry["repository"], entry["branch"])) or "{}").get("sha")
+        except ValueError:
+            return None
+    ids = sorted(held)
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        found = dict(zip(ids, pool.map(lambda i: newest(held[i]), ids)))
+    return [{"kind": "moved", "mod": i, "version": held[i]["version"], "repository": held[i]["repository"], "branch": held[i]["branch"], "held": held[i]["commit"], "newest": found[i]}
+            for i in ids if found[i] and found[i] != held[i]["commit"]]
 
 
 def load_entries():
@@ -197,7 +274,7 @@ def apply_gate(merged, previous, engine, fetch, workers=12):
         if state == "unknown":
             # nothing is known about this version this time (a failed fetch): when the previous list had the mod at another address, that one stays rather than a version that may be the held-back one
             before = previous.get(mod_id)
-            if isinstance(before, dict) and before.get("download") != merged[mod_id].get("download") and "dmbEntry" not in merged[mod_id] and "pinned" not in merged[mod_id]:
+            if isinstance(before, dict) and before.get("download") != merged[mod_id].get("download") and "dmbEntry" not in merged[mod_id] and "pinned" not in merged[mod_id] and "rulesNumber" not in merged[mod_id]:
                 result[mod_id] = before
             continue
         if state == "ok":
@@ -281,7 +358,28 @@ def selftest():
     news = newer_vcmi_releases(engine, fetch)
     assert [n["version"] for n in news] == ["1.8.0"], news
     assert newer_vcmi_releases(engine, lambda u: None) == []
-    print("selftest: 12 checks pass")
+    commit, later = "a" * 40, "b" * 40
+    good = {"mod": "https://raw.githubusercontent.com/o/r/%s/m/mod.json" % commit, "download": "https://github.com/o/r/archive/%s.zip" % commit, "downloadSize": 2.5, "rulesNumber": "0011aabb",
+            "version": "1.2", "license": "", "repository": "o/r", "branch": "vcmi-1.7", "commit": commit, "vetted": "2026-12-25", "by": "x"}
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, value in (("m", good), ("n", dict(good, commit=later)), ("o", dict(good, rulesNumber=1))):
+            with open(os.path.join(tmp, name + ".json"), "w", encoding="utf-8") as fh:
+                json.dump(value, fh)
+        held, problems = load_held(tmp)
+    assert set(held) == {"m"} and len(problems) == 2, (held, problems)
+    offered = offer_held({"m": dict(entry("new"), githubStars=3), "z": entry("ok")}, dict(held, gone=good))
+    assert offered["m"] == {"mod": good["mod"], "download": good["download"], "downloadSize": 2.5, "rulesNumber": "0011aabb", "githubStars": 3} and offered["z"] == entry("ok") and "gone" not in offered
+    unread, _ = apply_gate(offered, {"m": entry("ok", "olddl")}, engine, fetch)
+    assert unread["m"]["download"] == good["download"]  # its mod.json cannot be read this time: the held version stays
+    ask = "https://api.github.com/repos/o/r/commits/vcmi-1.7"
+    assert moved_on(held, {ask: json.dumps({"sha": commit})}.get) == [] and moved_on(held, {}.get) == []
+    news = moved_on(held, {ask: json.dumps({"sha": later})}.get)
+    assert [(n["mod"], n["held"], n["newest"]) for n in news] == [("m", commit, later)], news
+    loose = dict(good, download="https://github.com/o/r/archive/refs/heads/vcmi-1.7.zip")
+    bare = {key: value for key, value in good.items() if key != "rulesNumber"}
+    assert number_problems({"m": good, "z": entry("ok")}, own=True) == [] and len(number_problems({"m": loose})) == 1
+    assert len(number_problems({"m": bare}, own=True)) == 1 and number_problems({"m": bare}) == []
+    print("selftest: 19 checks pass")
     return 0
 
 
@@ -295,6 +393,8 @@ def main(argv):
     if args.selftest:
         return selftest()
     entries, problems = load_entries()
+    held, held_problems = load_held()
+    problems += held_problems + number_problems(entries, own=True) + number_problems(held, own=True)
     if not problems:
         problems = verify_pins(entries, strict=args.check)
     if problems:
@@ -306,7 +406,7 @@ def main(argv):
         print("VCMI's index could not be read (%s); the list is left as it was" % exc)
         return 1
     # pins and DMB's own mark come only from DMB's entries, never through VCMI's index
-    merged = {k.lower(): {key: value for key, value in v.items() if key not in ("codeSha256", "dmbEntry", "pinned")}
+    merged = {k.lower(): {key: value for key, value in v.items() if key not in ("codeSha256", "dmbEntry", "pinned", "rulesNumber")}
               if isinstance(v, dict) else v for k, v in vcmi.items()}
     old = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
     report = []
@@ -319,6 +419,8 @@ def main(argv):
                 print("%s: upstream's entry runs on VCMI %s again; the pin is not used" % (mod_id, ".".join(map(str, engine))))
                 del entries[mod_id]
     replaced = sorted(set(merged) & set(entries))
+    held = {mod_id: entry for mod_id, entry in held.items() if mod_id not in entries}  # DMB's own entry goes first
+    merged = offer_held(merged, held)
     # "dmbEntry" marks DMB's own entries, which DMB's launcher lists in its "DMB Mods" tab; a "pinned" entry is a community mod DMB keeps at a version its engine can run
     merged.update({mod_id: dict(entry, dmbEntry=True) if "pinned" not in entry else dict(entry) for mod_id, entry in entries.items()})
     if not args.check:
@@ -333,9 +435,16 @@ def main(argv):
         for item in newer:
             print("VCMI %s is out (%s); DMB runs on VCMI %s" % (item["version"], item["published"], item["engine"]))
         report = report + newer
+        moved = moved_on(held, fetch_text)
+        print("%d mod(s) held at a tested version; the authors of %d have changed theirs since%s" % (len(held), len(moved), "".join("\n  %s %s: %s, now %s" % (m["mod"], m["version"], m["held"][:8], m["newest"][:8]) for m in moved)))
+        report = report + moved
         if args.gate_report:
             with open(args.gate_report, "w", encoding="utf-8") as fh:
                 json.dump(report, fh, indent=1)
+    problems = number_problems(merged)
+    if problems:
+        print("the list would offer the same update again and again; nothing is written:\n  " + "\n  ".join(problems))
+        return 1
     text = json.dumps({"availableMods": dict(sorted(merged.items()))}, indent="\t", ensure_ascii=False) + "\n"
     print("%d mods: %d from VCMI's index, %d DMB entries (%d replacing VCMI's own)%s"
           % (len(merged), len(vcmi), len(entries), len(replaced), "; " + ", ".join(replaced) if replaced else ""))

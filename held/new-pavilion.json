@@ -1,0 +1,13 @@
+{
+	"mod": "https://raw.githubusercontent.com/vcmi-mods/new-pavilion/e06d666faf27e85f8e9b7eb26c8abdc57781164e/mod.json",
+	"download": "https://github.com/vcmi-mods/new-pavilion/archive/e06d666faf27e85f8e9b7eb26c8abdc57781164e.zip",
+	"downloadSize": 55.37,
+	"rulesNumber": "da08b74e",
+	"version": "2.9.96",
+	"license": "",
+	"repository": "vcmi-mods/new-pavilion",
+	"branch": "vcmi-1.7",
+	"commit": "e06d666faf27e85f8e9b7eb26c8abdc57781164e",
+	"vetted": "2026-12-25",
+	"by": "DMB Dev"
+}

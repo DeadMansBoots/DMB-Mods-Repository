@@ -1,0 +1,13 @@
+{
+	"mod": "https://raw.githubusercontent.com/vcmi-mods/death-valley-town/af4739be9990570a4f35a1d8f9c58fc58322f6a1/mod.json",
+	"download": "https://github.com/vcmi-mods/death-valley-town/archive/af4739be9990570a4f35a1d8f9c58fc58322f6a1.zip",
+	"downloadSize": 25.15,
+	"rulesNumber": "581c3d4c",
+	"version": "1.60",
+	"license": "",
+	"repository": "vcmi-mods/death-valley-town",
+	"branch": "vcmi-1.7",
+	"commit": "af4739be9990570a4f35a1d8f9c58fc58322f6a1",
+	"vetted": "2026-12-25",
+	"by": "DMB Dev"
+}

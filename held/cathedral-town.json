@@ -1,0 +1,13 @@
+{
+	"mod": "https://raw.githubusercontent.com/vcmi-mods/cathedral-town/aafe8c7329e6999f94cb6bf7feacd95b154741df/mod.json",
+	"download": "https://github.com/vcmi-mods/cathedral-town/archive/aafe8c7329e6999f94cb6bf7feacd95b154741df.zip",
+	"downloadSize": 13.23,
+	"rulesNumber": "626aedb8",
+	"version": "1.3.7",
+	"license": "",
+	"repository": "vcmi-mods/cathedral-town",
+	"branch": "vcmi-1.7",
+	"commit": "aafe8c7329e6999f94cb6bf7feacd95b154741df",
+	"vetted": "2026-12-25",
+	"by": "DMB Dev"
+}

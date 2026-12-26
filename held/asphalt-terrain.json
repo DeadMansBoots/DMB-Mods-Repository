@@ -1,0 +1,13 @@
+{
+	"mod": "https://raw.githubusercontent.com/vcmi-mods/asphalt-terrain/1f9a02e5bf81f16181472c65338ecb16d8258ceb/mod.json",
+	"download": "https://github.com/vcmi-mods/asphalt-terrain/archive/1f9a02e5bf81f16181472c65338ecb16d8258ceb.zip",
+	"downloadSize": 14.48,
+	"rulesNumber": "25620c04",
+	"version": "1.3.6",
+	"license": "Creative Commons Attribution-ShareAlike",
+	"repository": "vcmi-mods/asphalt-terrain",
+	"branch": "vcmi-1.7",
+	"commit": "1f9a02e5bf81f16181472c65338ecb16d8258ceb",
+	"vetted": "2026-12-25",
+	"by": "DMB Dev"
+}

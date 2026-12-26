@@ -1,0 +1,13 @@
+{
+	"mod": "https://raw.githubusercontent.com/vcmi-mods/tides-of-war/80e14ae3ebb0dd77c36379bc8bf158e45fefd889/mod.json",
+	"download": "https://github.com/vcmi-mods/tides-of-war/archive/80e14ae3ebb0dd77c36379bc8bf158e45fefd889.zip",
+	"downloadSize": 27.1,
+	"rulesNumber": "2f86bafa",
+	"version": "1.0.49",
+	"license": "Creative Commons Attribution-ShareAlike",
+	"repository": "vcmi-mods/tides-of-war",
+	"branch": "vcmi-1.7",
+	"commit": "80e14ae3ebb0dd77c36379bc8bf158e45fefd889",
+	"vetted": "2026-12-25",
+	"by": "DMB Dev"
+}

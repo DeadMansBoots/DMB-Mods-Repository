@@ -1,0 +1,13 @@
+{
+	"mod": "https://raw.githubusercontent.com/vcmi-mods/asylum-town/a9ccd321ba46d407d9e53e5aa6333a55ecf463db/mod.json",
+	"download": "https://github.com/vcmi-mods/asylum-town/archive/a9ccd321ba46d407d9e53e5aa6333a55ecf463db.zip",
+	"downloadSize": 26.52,
+	"rulesNumber": "a2a472e9",
+	"version": "2.18",
+	"license": "",
+	"repository": "vcmi-mods/asylum-town",
+	"branch": "vcmi-1.7",
+	"commit": "a9ccd321ba46d407d9e53e5aa6333a55ecf463db",
+	"vetted": "2026-12-25",
+	"by": "DMB Dev"
+}

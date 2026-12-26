@@ -1,0 +1,13 @@
+{
+	"mod": "https://raw.githubusercontent.com/vcmi-mods/more-secondary/03bf4cee2b7e005c4b8cbeef235bc56651dffd27/mod.json",
+	"download": "https://github.com/vcmi-mods/more-secondary/archive/03bf4cee2b7e005c4b8cbeef235bc56651dffd27.zip",
+	"downloadSize": 1.26,
+	"rulesNumber": "00000001",
+	"version": "1.1",
+	"license": "",
+	"repository": "vcmi-mods/more-secondary",
+	"branch": "vcmi-1.7",
+	"commit": "03bf4cee2b7e005c4b8cbeef235bc56651dffd27",
+	"vetted": "2026-12-25",
+	"by": "DMB Dev"
+}

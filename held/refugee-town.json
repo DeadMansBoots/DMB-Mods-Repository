@@ -1,0 +1,13 @@
+{
+	"mod": "https://raw.githubusercontent.com/vcmi-mods/refugee-town/89b1b82afedab76bde938ce0d28636854166b12a/mod.json",
+	"download": "https://github.com/vcmi-mods/refugee-town/archive/89b1b82afedab76bde938ce0d28636854166b12a.zip",
+	"downloadSize": 39.14,
+	"rulesNumber": "395ceab7",
+	"version": "1.29",
+	"license": "",
+	"repository": "vcmi-mods/refugee-town",
+	"branch": "vcmi-1.7",
+	"commit": "89b1b82afedab76bde938ce0d28636854166b12a",
+	"vetted": "2026-12-25",
+	"by": "DMB Dev"
+}
