@@ -920,11 +920,11 @@
 			"githubStars": 1
 		},
 		"omniai": {
-			"mod": "https://github.com/Renegade1993/OmniAI/releases/download/v0.2.5/mod.json",
-			"download": "https://github.com/Renegade1993/OmniAI/releases/download/v0.2.5/omniai.zip",
+			"mod": "https://github.com/Renegade1993/OmniAI/releases/download/v0.2.6/mod.json",
+			"download": "https://github.com/Renegade1993/OmniAI/releases/download/v0.2.6/omniai.zip",
 			"downloadSize": 0.43,
 			"codeSha256": [
-				"c625d6ffb4be77985a8cfea82609126724c96e37cedec4815faacffb2aba6798"
+				"9c91abdc29c707ff2e90c14911b34c638c3b3d3085847c5a73dec22f99a1f86c"
 			],
 			"dmbEntry": true
 		},
