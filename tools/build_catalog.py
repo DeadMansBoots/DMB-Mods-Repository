@@ -1,16 +1,17 @@
-"""Builds dmb-1.7.json, the one mod list Dead Man's Boots' launcher reads: VCMI's official mod index
-merged with DMB's accepted entries (entries/<mod-id>.json). When an id is in both, DMB's entry wins.
+"""Builds Dead Man's Boots' two mod lists: VCMI's official mod index merged with DMB's accepted entries (entries/<mod-id>.json). When an id is in
+both, DMB's entry wins. dmb-1.7.json is what beta 19.15 and older read; dmb-1.8.json is what the game on VCMI 1.8.0 reads, with its own tested
+versions (held-1.8/) and its own entries where a mod differs (entries-1.8/).
 The catalog holds pointers only: every mod stays its own project, with its mod.json and its download
 wherever its author publishes them.
 
     python tools/build_catalog.py [--vcmi-index URL_OR_FILE] [--check] [--gate-report FILE] [--selftest]
 
 --check validates the entries and the merge without writing (the pull-request check). Otherwise
-dmb-1.7.json is written when its content changed. If VCMI's index cannot be read, nothing is written
-and the exit code is 1, so the last good list stays in place.
+A list is written when its content changed. If a VCMI index cannot be read, that list is not written
+and the exit code is 1, so its last good version stays in place.
 
 The engine gate: every mod's newest mod.json (the address in its entry) is compared with the engine
-version DMB is built on (read from DMB's own source). A mod that needs a newer engine than DMB has
+version the list is for (LISTS; fixed numbers, because players of the old list stay on the old engine). A mod that needs a newer engine than DMB has
 (its "compatibility" min above it, or its max below it) is not offered: the catalog keeps the
 mod's previous entry when that one is still compatible, and leaves the mod out when it is not. The
 mods this happened to are written to the --gate-report file, and the workflow opens an issue for each.
@@ -32,11 +33,18 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VCMI_INDEX = "https://raw.githubusercontent.com/vcmi/vcmi-mods-repository/develop/vcmi-1.7.json"
-# the engine DMB is built on, read from DMB's source so the gate follows the game; the fallback is used when that cannot be read
-ENGINE_SOURCE = "https://raw.githubusercontent.com/DeadMansBoots/Dead-Mans-Boots/dmb/cmake_modules/VersionDefinition.cmake"
+# the engine of the players who read dmb-1.7.json; hold_mod.py and vet_mod.py test mods against it
 ENGINE_FALLBACK = (1, 7, 5)
 VCMI_RELEASES = "https://api.github.com/repos/vcmi/vcmi/releases?per_page=30"
 OUT = os.path.join(ROOT, "dmb-1.7.json")
+# "own_pins": whether entries marked "pinned" (DMB's copy of a mod the old engine cannot run) belong to the list
+LISTS = [
+    {"out": OUT, "index": VCMI_INDEX, "engine": ENGINE_FALLBACK, "held": "held", "entries": ("entries",), "own_pins": True},
+    {"out": os.path.join(ROOT, "dmb-1.8.json"), "index": VCMI_INDEX.replace("vcmi-1.7", "vcmi-1.8"), "engine": (1, 8, 0), "held": "held-1.8",
+     "entries": ("entries", "entries-1.8"), "own_pins": False},
+]
+# a held version that is an author's release file: the address of its mod.json has the commit, the file is checked by its SHA-256
+RELEASE_KEYS = {"mod": str, "download": str, "downloadSize": (int, float), "sha256": str}
 REQUIRED = {"mod": str, "download": str, "downloadSize": (int, float)}
 # "pinned": why this entry points at DMB's own copy of a mod (a mod DMB keeps at a version its engine can run); such an entry is not marked as DMB's own mod
 OPTIONAL = {"screenshots": list, "descriptionURL": str, "githubStars": int, "codeSha256": (str, list), "pinned": str}
@@ -124,6 +132,13 @@ def load_held(folder=None):
         except ValueError as exc:
             problems.append("held/%s: not JSON (%s)" % (name, exc))
             continue
+        if set(entry) == set(RELEASE_KEYS):
+            if all(isinstance(entry[key], kind) for key, kind in RELEASE_KEYS.items()) and PIN.fullmatch(entry["sha256"]) and re.search(r"/[0-9a-f]{40}/", entry["mod"]) \
+                    and entry["mod"].startswith("https://") and entry["download"].startswith("https://"):
+                held[name[:-5]] = entry
+            else:
+                problems.append("held/%s: a release file needs https addresses, a commit in mod.json's and a SHA-256" % name)
+            continue
         wrong = [key for key, kind in HELD_KEYS.items() if not isinstance(entry.get(key), kind)]
         wrong += [key for key in entry if key not in HELD_KEYS and key != "despite"]
         if not wrong:
@@ -163,7 +178,8 @@ def offer_held(merged, held):
     result = dict(merged)
     for mod_id, entry in held.items():
         if mod_id in result:
-            result[mod_id] = dict(result[mod_id], **{key: entry[key] for key in ("mod", "download", "downloadSize", "rulesNumber")})
+            listed = result[mod_id] if isinstance(result[mod_id], dict) else {}  # VCMI's 1.8 index has plain addresses of mod.json too
+            result[mod_id] = dict(listed, **{key: entry[key] for key in ("mod", "download", "downloadSize", "rulesNumber", "sha256") if key in entry})
     return result
 
 
@@ -174,16 +190,16 @@ def moved_on(held, fetch):
             return json.loads(fetch("https://api.github.com/repos/%s/commits/%s" % (entry["repository"], entry["branch"])) or "{}").get("sha")
         except ValueError:
             return None
-    ids = sorted(held)
+    ids = sorted(i for i in held if "branch" in held[i])  # a held release file has no branch to watch
     with ThreadPoolExecutor(max_workers=6) as pool:
         found = dict(zip(ids, pool.map(lambda i: newest(held[i]), ids)))
     return [{"kind": "moved", "mod": i, "version": held[i]["version"], "repository": held[i]["repository"], "branch": held[i]["branch"], "held": held[i]["commit"], "newest": found[i]}
             for i in ids if found[i] and found[i] != held[i]["commit"]]
 
 
-def load_entries():
+def load_entries(folder="entries"):
     """DMB's entries: one file per mod, named for the mod's id (lower case, as the launcher keys them)."""
-    folder = os.path.join(ROOT, "entries")
+    folder = os.path.join(ROOT, folder)
     entries, problems = {}, []
     for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
         if not name.endswith(".json"):
@@ -224,17 +240,6 @@ def version_tuple(text):
     return tuple(int(part) for part in found.groups() if part is not None)
 
 
-def read_engine(fetch):
-    """The engine version DMB is built on: VCMI_VERSION_MAJOR, MINOR and PATCH in DMB's VersionDefinition.cmake."""
-    text = fetch(ENGINE_SOURCE)
-    if text:
-        parts = [re.search(r"set\(VCMI_VERSION_%s (\d+)\)" % name, text) for name in ("MAJOR", "MINOR", "PATCH")]
-        if all(parts):
-            return tuple(int(p.group(1)) for p in parts)
-    print("warning: the engine version could not be read from DMB's source; using %s" % ".".join(map(str, ENGINE_FALLBACK)))
-    return ENGINE_FALLBACK
-
-
 def modjson_facts(text):
     """(version, min, max) from a mod.json's text. mod.json is VCMI's lenient JSON (comments, trailing commas), so it is read with patterns, not a JSON parser:
     the first "version" at the top (its own, before any submod) and the "compatibility" block with "min" and "max"."""
@@ -251,7 +256,8 @@ def modjson_facts(text):
 
 def judge(entry, engine, fetch):
     """('ok'|'needs-newer'|'too-old'|'unknown', version, min, max) for one catalog entry, from the mod.json its address names."""
-    text = fetch(entry.get("mod", "")) if isinstance(entry, dict) else None
+    address = entry if isinstance(entry, str) else entry.get("mod", "") if isinstance(entry, dict) else None
+    text = fetch(address) if address else None
     if not text:
         return "unknown", "?", None, None
     version, low, high = modjson_facts(text)
@@ -274,14 +280,14 @@ def apply_gate(merged, previous, engine, fetch, workers=12):
         if state == "unknown":
             # nothing is known about this version this time (a failed fetch): when the previous list had the mod at another address, that one stays rather than a version that may be the held-back one
             before = previous.get(mod_id)
-            if isinstance(before, dict) and before.get("download") != merged[mod_id].get("download") and "dmbEntry" not in merged[mod_id] and "pinned" not in merged[mod_id] and "rulesNumber" not in merged[mod_id]:
+            if isinstance(before, dict) and isinstance(merged[mod_id], dict) and before.get("download") != merged[mod_id].get("download") and "dmbEntry" not in merged[mod_id] and "pinned" not in merged[mod_id] and "rulesNumber" not in merged[mod_id]:
                 result[mod_id] = before
             continue
         if state == "ok":
             continue
         before = previous.get(mod_id)
         action = "left out of the list"
-        if isinstance(before, dict) and before.get("download") != merged[mod_id].get("download") and judge(before, engine, fetch)[0] == "ok":
+        if isinstance(before, dict) and isinstance(merged[mod_id], dict) and before.get("download") != merged[mod_id].get("download") and judge(before, engine, fetch)[0] == "ok":
             result[mod_id] = before
             action = "kept the previous entry"
         else:
@@ -331,15 +337,12 @@ def selftest():
         "https://x/old.json": '{ "version" : "4", "compatibility" : { "min" : "1.7.0", "max" : "1.6" } }',
         "https://x/maxok.json": '{ "version" : "5", "compatibility" : { "min" : "1.6.0", "max" : "1.7" } }',
         "https://x/pin.json": '{ "version" : "1.0.49", "compatibility" : { "min" : "1.7.0" } }',
-        ENGINE_SOURCE: "set(VCMI_VERSION_MAJOR 1)\nset(VCMI_VERSION_MINOR 7)\nset(VCMI_VERSION_PATCH 5)\n",
         VCMI_RELEASES: json.dumps([{"tag_name": "1.8.0", "draft": False, "prerelease": False, "published_at": "2027-01-02T00:00:00Z"},
                                    {"tag_name": "1.9.0-rc1", "draft": False, "prerelease": True}, {"tag_name": "1.7.5", "draft": False, "prerelease": False},
                                    {"tag_name": "1.8.1", "draft": True, "prerelease": False}]),
     }
     fetch = docs.get
-    engine = read_engine(fetch)
-    assert engine == (1, 7, 5), engine
-    assert read_engine(lambda u: None) == ENGINE_FALLBACK
+    engine = (1, 7, 5)
     assert version_tuple("1.8") == (1, 8) and version_tuple("junk") is None
     entry = lambda name, dl="d": {"mod": "https://x/%s.json" % name, "download": "https://x/%s.zip" % dl, "downloadSize": 1}
     merged = {"a-ok": entry("ok"), "b-new": entry("new", "newdl"), "c-none": entry("nocompat"), "d-old": entry("old"), "e-maxok": entry("maxok"), "f-gone": entry("missing"),
@@ -383,36 +386,32 @@ def selftest():
     return 0
 
 
-def main(argv):
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--vcmi-index", default=VCMI_INDEX)
-    ap.add_argument("--check", action="store_true")
-    ap.add_argument("--gate-report", help="write the mods the engine gate held back to this JSON file")
-    ap.add_argument("--selftest", action="store_true")
-    args = ap.parse_args(argv)
-    if args.selftest:
-        return selftest()
-    entries, problems = load_entries()
-    held, held_problems = load_held()
+def build_list(spec, check, index, report):
+    """One list from its index, entries and held versions. Returns False when it could not be made."""
+    name = os.path.basename(spec["out"])
+    entries, problems = {}, []
+    for folder in spec["entries"]:
+        found, bad = load_entries(folder)
+        entries.update({k: v for k, v in found.items() if spec["own_pins"] or "pinned" not in v})
+        problems += bad
+    held, held_problems = load_held(os.path.join(ROOT, spec["held"]))
     problems += held_problems + number_problems(entries, own=True) + number_problems(held, own=True)
     if not problems:
-        problems = verify_pins(entries, strict=args.check)
+        problems = verify_pins(entries, strict=check)
     if problems:
-        print("entries with problems:\n  " + "\n  ".join(problems))
-        return 1
+        print("%s: entries with problems:\n  %s" % (name, "\n  ".join(problems)))
+        return False
     try:
-        vcmi = load_vcmi(args.vcmi_index)
+        vcmi = load_vcmi(index)
     except (OSError, ValueError) as exc:
-        print("VCMI's index could not be read (%s); the list is left as it was" % exc)
-        return 1
+        print("%s: VCMI's index could not be read (%s); the list is left as it was" % (name, exc))
+        return False
     # pins and DMB's own mark come only from DMB's entries, never through VCMI's index
     merged = {k.lower(): {key: value for key, value in v.items() if key not in ("codeSha256", "dmbEntry", "pinned", "rulesNumber")}
               if isinstance(v, dict) else v for k, v in vcmi.items()}
-    old = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
-    report = []
-    engine = None
-    if not args.check:
-        engine = read_engine(fetch_text)
+    old = open(spec["out"], encoding="utf-8").read() if os.path.exists(spec["out"]) else ""
+    engine = spec["engine"]
+    if not check:
         # a pinned entry is DMB's stand-in for a mod whose upstream build DMB's engine cannot run: when upstream's own entry runs on the engine again, the pin is let go
         for mod_id in sorted(entries):
             if "pinned" in entries[mod_id] and mod_id in merged and judge(merged[mod_id], engine, fetch_text)[0] == "ok":
@@ -423,40 +422,54 @@ def main(argv):
     merged = offer_held(merged, held)
     # "dmbEntry" marks DMB's own entries, which DMB's launcher lists in its "DMB Mods" tab; a "pinned" entry is a community mod DMB keeps at a version its engine can run
     merged.update({mod_id: dict(entry, dmbEntry=True) if "pinned" not in entry else dict(entry) for mod_id, entry in entries.items()})
-    if not args.check:
+    if not check:
         try:
             previous = json.loads(old).get("availableMods", {}) if old else {}
         except ValueError:
             previous = {}
-        merged, report = apply_gate(merged, previous, engine, fetch_text)
-        print("engine gate (DMB runs on VCMI %s): %d mod(s) held back%s" % (".".join(map(str, engine)), len(report),
-              "".join("\n  %s %s needs %s%s: %s" % (r["mod"], r["version"], r["needsMin"] or "-", " to " + r["needsMax"] if r["needsMax"] else "", r["action"]) for r in report)))
-        newer = newer_vcmi_releases(engine, fetch_text)
-        for item in newer:
-            print("VCMI %s is out (%s); DMB runs on VCMI %s" % (item["version"], item["published"], item["engine"]))
-        report = report + newer
+        merged, gated = apply_gate(merged, previous, engine, fetch_text)
+        print("%s: engine gate (VCMI %s): %d mod(s) held back%s" % (name, ".".join(map(str, engine)), len(gated),
+              "".join("\n  %s %s needs %s%s: %s" % (r["mod"], r["version"], r["needsMin"] or "-", " to " + r["needsMax"] if r["needsMax"] else "", r["action"]) for r in gated)))
         moved = moved_on(held, fetch_text)
-        print("%d mod(s) held at a tested version; the authors of %d have changed theirs since%s" % (len(held), len(moved), "".join("\n  %s %s: %s, now %s" % (m["mod"], m["version"], m["held"][:8], m["newest"][:8]) for m in moved)))
-        report = report + moved
-        if args.gate_report:
-            with open(args.gate_report, "w", encoding="utf-8") as fh:
-                json.dump(report, fh, indent=1)
+        print("%s: %d mod(s) held at a tested version; the authors of %d have changed theirs since%s" % (name, len(held), len(moved), "".join("\n  %s %s: %s, now %s" % (m["mod"], m["version"], m["held"][:8], m["newest"][:8]) for m in moved)))
+        report.extend(item for item in gated + moved if item not in report)
     problems = number_problems(merged)
     if problems:
-        print("the list would offer the same update again and again; nothing is written:\n  " + "\n  ".join(problems))
-        return 1
+        print("%s: the list would offer the same update again and again; nothing is written:\n  %s" % (name, "\n  ".join(problems)))
+        return False
     text = json.dumps({"availableMods": dict(sorted(merged.items()))}, indent="\t", ensure_ascii=False) + "\n"
-    print("%d mods: %d from VCMI's index, %d DMB entries (%d replacing VCMI's own)%s"
-          % (len(merged), len(vcmi), len(entries), len(replaced), "; " + ", ".join(replaced) if replaced else ""))
-    if args.check:
-        return 0
+    print("%s: %d mods: %d from VCMI's index, %d DMB entries (%d replacing VCMI's own)%s"
+          % (name, len(merged), len(vcmi), len(entries), len(replaced), "; " + ", ".join(replaced) if replaced else ""))
+    if check:
+        return True
     if text != old:
-        with open(OUT, "w", encoding="utf-8", newline="\n") as fh:
+        with open(spec["out"], "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
-        print("dmb-1.7.json written")
+        print("%s written" % name)
     else:
-        print("dmb-1.7.json unchanged")
-    return 0
+        print("%s unchanged" % name)
+    return True
+
+
+def main(argv):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--vcmi-index", help="read this instead of VCMI's 1.7 index")
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--gate-report", help="write the mods the engine gate held back to this JSON file")
+    ap.add_argument("--selftest", action="store_true")
+    args = ap.parse_args(argv)
+    if args.selftest:
+        return selftest()
+    report = []
+    results = [build_list(spec, args.check, args.vcmi_index if args.vcmi_index and spec["out"] == OUT else spec["index"], report) for spec in LISTS]
+    if not args.check:
+        newer = newer_vcmi_releases(LISTS[-1]["engine"], fetch_text)
+        for item in newer:
+            print("VCMI %s is out (%s); DMB runs on VCMI %s" % (item["version"], item["published"], item["engine"]))
+        if args.gate_report:
+            with open(args.gate_report, "w", encoding="utf-8") as fh:
+                json.dump(report + newer, fh, indent=1)
+    return 0 if all(results) else 1
 
 
 if __name__ == "__main__":

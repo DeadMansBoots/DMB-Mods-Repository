@@ -1,4 +1,4 @@
-# Keeps dmb-1.7.json, the launcher's mod list, current without anyone curating it by hand: every two hours,
+# Keeps dmb-1.7.json and dmb-1.8.json, the launcher's mod lists, current without anyone curating it by hand: every two hours,
 # and whenever an entry changes, VCMI's official index and DMB's entries are merged again, and every mod's
 # newest mod.json is checked against the engine DMB runs on (a mod that needs a newer engine is not offered). A pull
 # request that adds or changes an entry is checked the same way before it can be merged.
@@ -9,9 +9,9 @@ on:
     - cron: "17 */2 * * *"
   push:
     branches: [main]
-    paths: ["entries/**", "held/**", "tools/**", ".github/workflows/build-catalog.yml"]
+    paths: ["entries/**", "held/**", "entries-1.8/**", "held-1.8/**", "tools/**", ".github/workflows/build-catalog.yml"]
   pull_request:
-    paths: ["entries/**", "held/**", "tools/**"]
+    paths: ["entries/**", "held/**", "entries-1.8/**", "held-1.8/**", "tools/**"]
   workflow_dispatch:
 
 permissions:
@@ -41,13 +41,13 @@ jobs:
       - name: Commit the list if it changed
         if: github.event_name != 'pull_request'
         run: |
-          if git diff --quiet -- dmb-1.7.json; then
+          if git diff --quiet -- dmb-1.7.json dmb-1.8.json; then
             echo "The list is unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dmb-1.7.json
+          git add dmb-1.7.json dmb-1.8.json
           git commit -m "The catalog, merged again from VCMI's index and DMB's entries"
           git push
       - name: Open an issue for each mod the engine gate held back (after the list is committed; a failure here changes nothing)
