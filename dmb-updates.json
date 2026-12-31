@@ -1,12 +1,12 @@
 {
 	"updateType": "minor",
-	"version": "DMB 0.1.0-beta.19.15",
-	"changeLog": "The chat is saved with your game and comes back when you load it, for the host and the guests. The lobby says Starting Resources where it said Handicap. The menu color preview has more pages, and the launcher's pictures are sharper. Beta 19.14 and 19.15 play together and open each other's saved games.",
+	"version": "DMB 0.1.0-beta.19.16",
+	"changeLog": "The game now runs on VCMI 1.8.0. Finish running games before you update: saves made with mods like Highlands don't open with the mods' new versions. Everybody updates the same day, because 19.16 does not play with older versions. When the launcher asks about your mods, press Update All.",
 	"downloadLinks": {
-		"windows": "https://github.com/DeadMansBoots/Dead-Mans-Boots/releases/download/v0.1.0-beta.19.15/Dead-Mans-Boots-Straker-Beta-Setup-x64.exe",
-		"other": "https://github.com/DeadMansBoots/Dead-Mans-Boots/releases/tag/v0.1.0-beta.19.15"
+		"windows": "https://github.com/DeadMansBoots/Dead-Mans-Boots/releases/download/v0.1.0-beta.19.16/Dead-Mans-Boots-Straker-Beta-Setup-x64.exe",
+		"other": "https://github.com/DeadMansBoots/Dead-Mans-Boots/releases/tag/v0.1.0-beta.19.16"
 	},
-	"windowsSha256": "ed68f0b789bab1bd5763605a49e88277630fd7752e4a8b08218cd7e607fb59ef",
+	"windowsSha256": "dae5f3caa9e60d82830ba14e42ec9f5b8e6db7fa77d06f664fe8ef2d266d49bf",
 	"history": [
 		"DMB 0.1.0",
 		"DMB 0.1.0-beta.4",
@@ -36,7 +36,8 @@
 		"DMB 0.1.0-beta.19.10",
 		"DMB 0.1.0-beta.19.11",
 		"DMB 0.1.0-beta.19.12",
-		"DMB 0.1.0-beta.19.14"
+		"DMB 0.1.0-beta.19.14",
+		"DMB 0.1.0-beta.19.15"
 	],
 	"reportEndpoint": "https://o4512240476225536.ingest.us.sentry.io/api/4512240501129216/minidump/?sentry_key=f0b2b9b8475adaade987ca3bb4635093"
 }
