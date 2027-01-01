@@ -48,7 +48,7 @@
 		"aom-atlantean": {
 			"mod": "https://raw.githubusercontent.com/vcmi-mods/aom-atlantean/vcmi-1.8/mod.json",
 			"download": "https://github.com/vcmi-mods/aom-atlantean/archive/refs/heads/vcmi-1.8.zip",
-			"downloadSize": 79.47,
+			"downloadSize": 79.471,
 			"githubStars": 0,
 			"screenshots": [
 				"https://raw.githubusercontent.com/vcmi-mods/aom-atlantean/vcmi-1.8/screenshots/01-town.png",
@@ -78,7 +78,7 @@
 		"aom-egyptian": {
 			"mod": "https://raw.githubusercontent.com/vcmi-mods/aom-egyptian/vcmi-1.8/mod.json",
 			"download": "https://github.com/vcmi-mods/aom-egyptian/archive/refs/heads/vcmi-1.8.zip",
-			"downloadSize": 86.56,
+			"downloadSize": 86.562,
 			"githubStars": 0,
 			"screenshots": [
 				"https://raw.githubusercontent.com/vcmi-mods/aom-egyptian/vcmi-1.8/screenshots/01-town.png",
@@ -93,7 +93,7 @@
 		"aom-greek": {
 			"mod": "https://raw.githubusercontent.com/vcmi-mods/aom-greek/vcmi-1.8/mod.json",
 			"download": "https://github.com/vcmi-mods/aom-greek/archive/refs/heads/vcmi-1.8.zip",
-			"downloadSize": 108.513,
+			"downloadSize": 108.515,
 			"githubStars": 0,
 			"screenshots": [
 				"https://raw.githubusercontent.com/vcmi-mods/aom-greek/vcmi-1.8/screenshots/01-town.png",
@@ -108,7 +108,7 @@
 		"aom-norse": {
 			"mod": "https://raw.githubusercontent.com/vcmi-mods/aom-norse/vcmi-1.8/mod.json",
 			"download": "https://github.com/vcmi-mods/aom-norse/archive/refs/heads/vcmi-1.8.zip",
-			"downloadSize": 92.831,
+			"downloadSize": 92.832,
 			"githubStars": 0,
 			"screenshots": [
 				"https://raw.githubusercontent.com/vcmi-mods/aom-norse/vcmi-1.8/screenshots/01-town.png",
@@ -123,7 +123,7 @@
 		"aom-shenzhou": {
 			"mod": "https://raw.githubusercontent.com/vcmi-mods/aom-shenzhou/vcmi-1.8/mod.json",
 			"download": "https://github.com/vcmi-mods/aom-shenzhou/archive/refs/heads/vcmi-1.8.zip",
-			"downloadSize": 402.844,
+			"downloadSize": 402.846,
 			"githubStars": 0,
 			"screenshots": [
 				"https://raw.githubusercontent.com/vcmi-mods/aom-shenzhou/vcmi-1.8/screenshots/01-town.png",
@@ -141,7 +141,7 @@
 		"aom-takamagahara": {
 			"mod": "https://raw.githubusercontent.com/vcmi-mods/aom-takamagahara/vcmi-1.8/mod.json",
 			"download": "https://github.com/vcmi-mods/aom-takamagahara/archive/refs/heads/vcmi-1.8.zip",
-			"downloadSize": 151.814,
+			"downloadSize": 151.816,
 			"githubStars": 0,
 			"screenshots": [
 				"https://raw.githubusercontent.com/vcmi-mods/aom-takamagahara/vcmi-1.8/screenshots/01-town.png",
@@ -502,7 +502,7 @@
 		"h75-citadel": {
 			"mod": "https://raw.githubusercontent.com/vcmi-mods/h75-citadel/vcmi-1.8/mod.json",
 			"download": "https://github.com/vcmi-mods/h75-citadel/archive/refs/heads/vcmi-1.8.zip",
-			"downloadSize": 70.599,
+			"downloadSize": 70.886,
 			"githubStars": 0,
 			"screenshots": [
 				"https://raw.githubusercontent.com/vcmi-mods/h75-citadel/vcmi-1.8/screenshots/01-town.png",
@@ -549,7 +549,7 @@
 		"heroes-memorial": {
 			"mod": "https://raw.githubusercontent.com/vcmi-mods/heroes-memorial/vcmi-1.8/mod.json",
 			"download": "https://github.com/vcmi-mods/heroes-memorial/archive/refs/heads/vcmi-1.8.zip",
-			"downloadSize": 1295.621,
+			"downloadSize": 1295.799,
 			"githubStars": 0,
 			"descriptionURL": "https://raw.githubusercontent.com/vcmi-mods/heroes-memorial/vcmi-1.8/description.md",
 			"screenshots": [
@@ -929,11 +929,12 @@
 			"dmbEntry": true
 		},
 		"omnimapgen": {
-			"mod": "https://github.com/Renegade1993/OmniMapGen/releases/download/v0.3.45/mod.json",
-			"download": "https://github.com/Renegade1993/OmniMapGen/releases/download/v0.3.45/omnimapgen.zip",
+			"mod": "https://github.com/Renegade1993/OmniMapGen/releases/download/v0.3.46/mod.json",
+			"download": "https://github.com/Renegade1993/OmniMapGen/releases/download/v0.3.46/omnimapgen.zip",
 			"downloadSize": 44.9,
 			"githubStars": 1000,
 			"codeSha256": [
+				"b4ca8c7534eb2cb2a5cccfe08e1b024952c9f326950efe53e4481cd33027466b",
 				"fab9160cb137501d1b69890eb1a1868c5e7c184b03c48651b82cb867105fab5d",
 				"4993b9b0b49996146a17faa21bc4fc6d30b26514e331e4429d64a4a150152342",
 				"e607dc4854196b1fc320dcaea2516b1f6e7cc651169d63c05e2e964e3597e0be",

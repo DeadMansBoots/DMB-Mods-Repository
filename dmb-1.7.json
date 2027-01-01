@@ -775,11 +775,12 @@
 			"dmbEntry": true
 		},
 		"omnimapgen": {
-			"mod": "https://github.com/Renegade1993/OmniMapGen/releases/download/v0.3.45/mod.json",
-			"download": "https://github.com/Renegade1993/OmniMapGen/releases/download/v0.3.45/omnimapgen.zip",
+			"mod": "https://github.com/Renegade1993/OmniMapGen/releases/download/v0.3.46/mod.json",
+			"download": "https://github.com/Renegade1993/OmniMapGen/releases/download/v0.3.46/omnimapgen.zip",
 			"downloadSize": 44.9,
 			"githubStars": 1000,
 			"codeSha256": [
+				"b4ca8c7534eb2cb2a5cccfe08e1b024952c9f326950efe53e4481cd33027466b",
 				"fab9160cb137501d1b69890eb1a1868c5e7c184b03c48651b82cb867105fab5d",
 				"4993b9b0b49996146a17faa21bc4fc6d30b26514e331e4429d64a4a150152342",
 				"e607dc4854196b1fc320dcaea2516b1f6e7cc651169d63c05e2e964e3597e0be",
