@@ -1,12 +1,12 @@
 {
 	"updateType": "minor",
-	"version": "DMB 0.1.0-beta.19.16",
-	"changeLog": "The game now runs on VCMI 1.8.0. Finish running games before you update: saves made with mods like Highlands don't open with the mods' new versions. Everybody updates the same day, because 19.16 does not play with older versions. When the launcher asks about your mods, press Update All.",
+	"version": "DMB 0.1.0-beta.19.18",
+	"changeLog": "In a network game a joined player's hero no longer jumps back or stops on the way when others move or collect things. Mods stay switched on through updates, and your own seat's color and team are yours to change. Finish running games first: 19.18 plays only with 19.18.",
 	"downloadLinks": {
-		"windows": "https://github.com/DeadMansBoots/Dead-Mans-Boots/releases/download/v0.1.0-beta.19.16/Dead-Mans-Boots-Straker-Beta-Setup-x64.exe",
-		"other": "https://github.com/DeadMansBoots/Dead-Mans-Boots/releases/tag/v0.1.0-beta.19.16"
+		"windows": "https://github.com/DeadMansBoots/Dead-Mans-Boots/releases/download/v0.1.0-beta.19.18/Dead-Mans-Boots-Straker-Beta-Setup-x64.exe",
+		"other": "https://github.com/DeadMansBoots/Dead-Mans-Boots/releases/tag/v0.1.0-beta.19.18"
 	},
-	"windowsSha256": "dae5f3caa9e60d82830ba14e42ec9f5b8e6db7fa77d06f664fe8ef2d266d49bf",
+	"windowsSha256": "8e7253df3e0193890f2d8c17a2d51fb929cfa1abf1452db4498c8e7a56dc83bf",
 	"history": [
 		"DMB 0.1.0",
 		"DMB 0.1.0-beta.4",
@@ -37,7 +37,9 @@
 		"DMB 0.1.0-beta.19.11",
 		"DMB 0.1.0-beta.19.12",
 		"DMB 0.1.0-beta.19.14",
-		"DMB 0.1.0-beta.19.15"
+		"DMB 0.1.0-beta.19.15",
+		"DMB 0.1.0-beta.19.16",
+		"DMB 0.1.0-beta.19.17"
 	],
 	"reportEndpoint": "https://o4512240476225536.ingest.us.sentry.io/api/4512240501129216/minidump/?sentry_key=f0b2b9b8475adaade987ca3bb4635093"
 }
